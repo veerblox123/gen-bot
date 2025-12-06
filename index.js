@@ -11,11 +11,11 @@ const client = new Client({
 });
 
 // IMPORTANT: Replace "token" with your actual bot token
-const token = "MTQ0NjQ4MTgxNDcwMDE2MzIxNQ.GBV-2N.kRlucmcYoYzfj0lYLMw8TTR9WSpw64tsjv9xo0"; 
+const token = "token"; 
 let usedCommandRecently4 = new Set(); // Cooldown set
 
 client.on("ready", () => {
-    console.log("gen bot is now online");
+    console.log("! RITZ G3N ! bot is now online"); // Updated Ready message
 });
 
 // "hello" command
@@ -29,7 +29,7 @@ client.on("messageCreate", (message) => {
     }
 });
 
-// "$free mcfa" command with cooldown and stock removal
+// "$free mcfa" command with cooldown, stock removal, and structured DM
 client.on("messageCreate", (message) => {
     if (message.author.bot) return;
     if (!message.guild) return;
@@ -38,7 +38,8 @@ client.on("messageCreate", (message) => {
 
         // --- Cooldown Check ---
         if (usedCommandRecently4.has(message.author.id)) {
-            message.channel.send(`Please wait for the cooldown to finish!`).catch(console.error);
+            // Updated cooldown message to reflect the new time
+            message.channel.send(`Please wait for the 10-minute cooldown to finish!`).catch(console.error);
             return;
         }
 
@@ -57,30 +58,53 @@ client.on("messageCreate", (message) => {
 
             // 3. Select a random index and the corresponding item
             const randomIndex = Math.floor(Math.random() * lines.length);
-            const randomItem = lines[randomIndex];
+            const randomItem = lines[randomIndex]; // e.g., "email@example.com:password123"
 
-            // 4. Send the item to the user via DM
-            message.author.send(`Your free account is: \`\`\`${randomItem}\`\`\``)
+            // 4. Split the item for presentation in the receipt
+            const [email, password] = randomItem.split(':'); 
+
+            // 5. Construct the professional receipt message (Vouch/Report removed)
+            const receiptMessage = 
+`**! RITZ G3N ! Delivery Receipt**
+Thanks for using **! RITZ G3N !** Free Services!
+
+Your MINECRAFT item has been generated successfully. 
+Below are your details:
+Account 1
+
+[ Email    ] \`${email || 'N/A'}\`
+[ Password ] \`${password || 'N/A'}\`
+[ Full     ] \`${randomItem}\`
+
+---
+
+**Reminder**
+Enjoy your account!`; // Simplified Reminder message
+
+
+            // 6. Send the item to the user via DM
+            message.author.send(receiptMessage)
                 .then(() => {
                     // --- SUCCESS: Remove item and apply cooldown ---
 
-                    // 5. Remove the item from the array of lines
+                    // 7. Remove the item from the array of lines
                     lines.splice(randomIndex, 1);
                     
-                    // 6. Join the remaining lines back into a single string with newlines
+                    // 8. Join the remaining lines back into a single string with newlines
                     const newFileContent = lines.join('\n');
                     
-                    // 7. Overwrite the stock.txt file with the remaining content
+                    // 9. Overwrite the stock.txt file with the remaining content
                     fs.writeFileSync('stock.txt', newFileContent, 'utf8');
 
                     // Apply Cooldown
                     usedCommandRecently4.add(message.author.id);
+                    // Cooldown is 10 minutes (600000 milliseconds)
                     setTimeout(() => {
                         usedCommandRecently4.delete(message.author.id);
-                    }, 10000); // 10-second cooldown
+                    }, 600000); 
 
-                    // Confirmation message
-                    message.channel.send(`✅ ${message.author}, I've sent you a free item and updated the stock! Check your DMs.`).catch(console.error);
+                    // Confirmation message (Brand updated)
+                    message.channel.send(`✅ ${message.author}, **! RITZ G3N !** has sent you a free item and updated the stock! Check your DMs.`).catch(console.error);
 
                 })
                 .catch(error => {
