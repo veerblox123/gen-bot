@@ -11,7 +11,7 @@ const client = new Client({
     ]
 });
 
-const token = "MTQ0NjQ4MTgxNDcwMDE2MzIxNQ.GBV-2N.kRlucmcYoYzfj0lYLMw8TTR9WSpw64tsjv9xo0"; 
+const token = "token"; 
 let usedCommandRecently4 = new Set(); 
 // Access tracking set is no longer needed since we are checking the actual presence now
 
